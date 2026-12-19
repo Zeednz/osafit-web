@@ -1,5 +1,4 @@
-
-  :root {
+:root {
     --biru: #1d4ed8;
     --biru-tua: #0f2c59;
     --biru-muda: #dbeafe;
@@ -449,8 +448,7 @@
   .paslon-nomor-chip {
     position: absolute;
     top: .85rem;
-    left: 50%;
-    transform: translateX(-50%);
+    left: .85rem;
     background: var(--kuning);
     color: var(--biru-tua);
     font-family: var(--judul);
@@ -687,3 +685,29 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
+
+  /* ===== Tombol Like (beranda) ===== */
+  .tombol-like {
+    position: absolute;
+    left: .85rem;
+    bottom: .85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font: inherit;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--biru-tua);
+    background: rgba(255, 255, 255, .92);
+    border: 0;
+    border-radius: 999px;
+    padding: .4rem .85rem .4rem .7rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+    transition: transform .12s;
+  }
+  .tombol-like svg { fill: none; stroke: currentColor; stroke-width: 2; }
+  .tombol-like[aria-pressed="true"] { color: #be123c; }
+  .tombol-like[aria-pressed="true"] svg { fill: #e11d48; stroke: #e11d48; }
+  .tombol-like:active { transform: scale(.94); }
+  .tombol-like:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
