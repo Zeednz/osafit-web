@@ -1,4 +1,3 @@
-
 (function () {
   const TAHAP_LIST = [
     'Pendaftaran Dibuka',
@@ -183,10 +182,18 @@
       ? `<button type="button" class="tombol" data-pilih="${p.nomor}" data-kat="${escapeHtml(p.kategori)}">Pilih ${labelNomor}</button>`
       : '';
 
+    const likeHtml = (!bisaPilih && p.id)
+      ? `<button type="button" class="tombol-like" data-like="${escapeHtml(p.id)}" aria-pressed="false" aria-label="Suka ${labelNomor}">
+           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+           <span class="like-jumlah">0</span>
+         </button>`
+      : '';
+
     card.innerHTML = `
       <div class="paslon-foto-wrap">
         <span class="paslon-nomor-chip">${labelNomor}</span>
         ${fotoHtml}
+        ${likeHtml}
       </div>
       <div class="paslon-badan">
         <div class="paslon-pasangan-grid">
@@ -263,6 +270,8 @@
 
   function renderKartuBeranda(list) {
     renderDaftarPerKategori(list, 'beranda-daftar-putra', 'beranda-daftar-putri', false);
+    perbaruiTombolLike();
+    muatLike();
   }
 
   function renderKartuPaslon(list, kategoriAkses) {
@@ -651,6 +660,84 @@
     renderSatuLingkaran($('wadah-chart-putra'), putra);
     renderSatuLingkaran($('wadah-chart-putri'), putri);
   }
+
+  // ====== LIKE PASLON (beranda) ======
+  let likeJumlah = {};            // { P001: 12, ... }
+  let likeSaya = {};              // { P001: true } = paslon yang sudah saya sukai
+  const likeSedangProses = {};    // cegah klik ganda per paslon
+  let idPerangkatCache = '';
+
+  function idPerangkat() {
+    if (idPerangkatCache) return idPerangkatCache;
+    let id = '';
+    try { id = localStorage.getItem('osafit_perangkat') || ''; } catch (e) {}
+    if (!/^[A-Za-z0-9-]{16,64}$/.test(id)) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
+      try { localStorage.setItem('osafit_perangkat', id); } catch (e) {}
+    }
+    idPerangkatCache = id;
+    return id;
+  }
+
+  function perbaruiTombolLike() {
+    document.querySelectorAll('.tombol-like').forEach((btn) => {
+      const id = btn.getAttribute('data-like');
+      btn.setAttribute('aria-pressed', likeSaya[id] ? 'true' : 'false');
+      btn.querySelector('.like-jumlah').textContent = likeJumlah[id] || 0;
+    });
+  }
+
+  function muatLike() {
+    google.script.run
+      .withSuccessHandler((res) => {
+        if (!res || !res.ok) return;
+        likeJumlah = res.jumlah || {};
+        likeSaya = {};
+        (res.saya || []).forEach((id) => { likeSaya[id] = true; });
+        perbaruiTombolLike();
+      })
+      .withFailureHandler(() => {})
+      .getLike(idPerangkat());
+  }
+
+  // Satu pendengar klik untuk semua tombol like (tetap jalan walau kartu digambar ulang)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('.tombol-like') : null;
+    if (!btn) return;
+    const id = btn.getAttribute('data-like');
+    if (!id || likeSedangProses[id]) return;
+    likeSedangProses[id] = true;
+
+    const sebelumSuka = !!likeSaya[id];
+    const sebelumJumlah = likeJumlah[id] || 0;
+
+    // Tampilan langsung berubah dulu, lalu disamakan dengan jawaban server
+    likeSaya[id] = !sebelumSuka;
+    likeJumlah[id] = Math.max(0, sebelumJumlah + (sebelumSuka ? -1 : 1));
+    perbaruiTombolLike();
+
+    google.script.run
+      .withSuccessHandler((res) => {
+        likeSedangProses[id] = false;
+        if (res && res.ok) {
+          likeSaya[id] = !!res.suka;
+          likeJumlah[id] = res.jumlah;
+        } else {
+          likeSaya[id] = sebelumSuka;
+          likeJumlah[id] = sebelumJumlah;
+        }
+        perbaruiTombolLike();
+      })
+      .withFailureHandler(() => {
+        likeSedangProses[id] = false;
+        likeSaya[id] = sebelumSuka;
+        likeJumlah[id] = sebelumJumlah;
+        perbaruiTombolLike();
+      })
+      .toggleLike(idPerangkat(), id);
+  });
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
