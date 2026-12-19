@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSAFIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <nav class="topbar-nav" aria-label="Menu Utama">
+      <button type="button" class="nav-item aktif" data-nav="home" id="nav-home">Beranda</button>
+      <button type="button" class="nav-item" data-nav="daftar" id="nav-daftar" disabled>Daftar Paslon</button>
+      <button type="button" class="nav-item" data-nav="pemilih" id="nav-pemilih" disabled>Pemilih</button>
+      <button type="button" class="nav-item" data-nav="chart" id="nav-chart">Hasil &amp; Chart</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BERANDA -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true"></div>
+        <div class="hero-isi">
+          <h1>Pemilihan Ketua dan Wakil Ketua OSAFIT</h1>
+          <p class="lead">Kenali profil, visi, misi, dan program kerja pasangan calon Putra &amp; Putri di bawah ini sebelum menentukan pilihanmu melalui menu di atas.</p>
+          <ol class="tahap" id="tahap" aria-label="Tahapan pemilihan">
+            <li>Pendaftaran calon</li>
+            <li>Pendaftaran ditutup</li>
+            <li>Pemilihan berlangsung</li>
+            <li>Pemilihan selesai</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="info" id="info-umum" role="status"></p>
+
+      <div class="isi" style="padding-top: .75rem;">
+        <h3 class="judul-kategori">Pasangan Calon Putra</h3>
+        <div class="grid-paslon" id="beranda-daftar-putra"></div>
+
+        <h3 class="judul-kategori" style="margin-top: 2.75rem;">Pasangan Calon Putri</h3>
+        <div class="grid-paslon" id="beranda-daftar-putri"></div>
+      </div>
+    </section>
+
+    <!-- FORM PENDAFTARAN -->
+    <section id="view-daftar" class="view" hidden>
+      <div class="isi lebar-daftar">
+        <button type="button" class="kembali" id="kembali-daftar">Kembali</button>
+
+        <div class="header-daftar">
+          <h2>Pendaftaran pasangan calon</h2>
+          <p class="lead gelap">Pilih kategori Putra atau Putri, isi biodata calon ketua dan wakil ketua di sebelah kiri, serta visi, misi, dan program kerja di sebelah kanan.</p>
+        </div>
+
+        <form id="form-paslon" novalidate autocomplete="off">
+          <div class="grid-form-daftar">
+
+            <!-- KOTAK KIRI -->
+            <div class="kartu-form kotak-daftar">
+              <div class="field" style="margin-bottom: 1.5rem;">
+                <label for="paslonKategori">Kategori Pasangan Calon</label>
+                <select id="paslonKategori">
+                  <option value="">Pilih kategori</option>
+                  <option value="Putra">Putra</option>
+                  <option value="Putri">Putri</option>
+                </select>
+                <p class="err" id="err-paslonKategori"></p>
+              </div>
+
+              <fieldset class="kelompok kelompok-ketua">
+                <legend>Calon ketua</legend>
+                <div class="field">
+                  <label for="ketuaNama">Nama lengkap</label>
+                  <input id="ketuaNama" type="text" maxlength="80">
+                  <p class="err" id="err-ketuaNama"></p>
+                </div>
+                <div class="field">
+                  <label for="ketuaTtl">Tempat, tanggal lahir</label>
+                  <input id="ketuaTtl" type="text" maxlength="80" placeholder="Contoh: Pontianak, 12 Mei 2010">
+                  <p class="err" id="err-ketuaTtl"></p>
+                </div>
+                <div class="field">
+                  <label for="ketuaAsal">Asal daerah</label>
+                  <input id="ketuaAsal" type="text" maxlength="80">
+                  <p class="err" id="err-ketuaAsal"></p>
+                </div>
+                <div class="field">
+                  <label for="ketuaMotto">Motto hidup</label>
+                  <input id="ketuaMotto" type="text" maxlength="200">
+                  <p class="err" id="err-ketuaMotto"></p>
+                </div>
+              </fieldset>
+
+              <fieldset class="kelompok kelompok-wakil tanpa-garis">
+                <legend>Calon wakil ketua</legend>
+                <div class="field">
+                  <label for="wakilNama">Nama lengkap</label>
+                  <input id="wakilNama" type="text" maxlength="80">
+                  <p class="err" id="err-wakilNama"></p>
+                </div>
+                <div class="field">
+                  <label for="wakilTtl">Tempat, tanggal lahir</label>
+                  <input id="wakilTtl" type="text" maxlength="80" placeholder="Contoh: Kubu Raya, 20 Agustus 2010">
+                  <p class="err" id="err-wakilTtl"></p>
+                </div>
+                <div class="field">
+                  <label for="wakilAsal">Asal daerah</label>
+                  <input id="wakilAsal" type="text" maxlength="80">
+                  <p class="err" id="err-wakilAsal"></p>
+                </div>
+                <div class="field">
+                  <label for="wakilMotto">Motto hidup</label>
+                  <input id="wakilMotto" type="text" maxlength="200">
+                  <p class="err" id="err-wakilMotto"></p>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- KOTAK KANAN -->
+            <div class="kartu-form kotak-daftar kotak-program">
+              <fieldset class="kelompok kelompok-program">
+                <legend>Visi, misi, dan program kerja</legend>
+                <div class="field">
+                  <div class="label-baris">
+                    <label for="visi">Visi</label>
+                    <span class="hitung" id="hit-visi">0/1500</span>
+                  </div>
+                  <textarea id="visi" rows="4" maxlength="1500"></textarea>
+                  <p class="err" id="err-visi"></p>
+                </div>
+                <div class="field">
+                  <div class="label-baris">
+                    <label for="misi">Misi</label>
+                    <span class="hitung" id="hit-misi">0/3000</span>
+                  </div>
+                  <textarea id="misi" rows="6" maxlength="3000"></textarea>
+                  <p class="bantu">Tulis satu misi per baris agar mudah dibaca pemilih.</p>
+                  <p class="err" id="err-misi"></p>
+                </div>
+                <div class="field">
+                  <div class="label-baris">
+                    <label for="program">Program yang akan dijalankan</label>
+                    <span class="hitung" id="hit-program">0/3000</span>
+                  </div>
+                  <textarea id="program" rows="6" maxlength="3000"></textarea>
+                  <p class="bantu">Tulis satu program per baris.</p>
+                  <p class="err" id="err-program"></p>
+                </div>
+              </fieldset>
+
+              <p class="kotak-galat" id="galat" role="alert" hidden></p>
+              <button type="submit" class="tombol" id="btn-kirim">Kirim pendaftaran</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SUKSES PENDAFTARAN -->
+    <section id="view-sukses" class="view" hidden>
+      <div class="isi sempit tengah">
+        <div class="nomor" aria-live="polite">
+          <span class="nomor-label" id="s-kategori">Nomor urut</span>
+          <span class="nomor-angka" id="s-nomor">1</span>
+        </div>
+        <h2>Pendaftaran berhasil</h2>
+        <p class="lead gelap" id="s-pasangan"></p>
+        <p class="catatan">Nomor urut baru final setelah panitia menutup pendaftaran. Foto pasangan calon akan ditambahkan oleh panitia.</p>
+        <button type="button" class="tombol" id="btn-selesai">Kembali ke halaman awal</button>
+      </div>
+    </section>
+
+    <!-- PEMILIH -->
+    <section id="view-pemilih" class="view" hidden>
+      <div class="isi" id="wrap-pemilih">
+        <button type="button" class="kembali" id="kembali-pemilih">Kembali</button>
+
+        <div id="step-login-pemilih" class="sempit-blok">
+          <div class="kartu-form">
+            <h2>Masuk sebagai pemilih</h2>
+            <p class="lead gelap">Isi identitas Anda di bawah ini untuk membuka surat suara. Setiap orang hanya dapat memilih satu kali.</p>
+
+            <form id="form-login-pemilih" novalidate autocomplete="off">
+              <div class="field">
+                <label for="pemilihNama">Nama lengkap</label>
+                <input id="pemilihNama" type="text" maxlength="80" placeholder="Contoh: Ahmad Fauzan">
+              </div>
+
+              <div class="field">
+                <label for="pemilihPeran">Peran</label>
+                <select id="pemilihPeran">
+                  <option value="Siswa">Siswa</option>
+                  <option value="Karyawan">Karyawan</option>
+                </select>
+              </div>
+
+              <div class="field" id="field-pemilihKelas">
+                <label for="pemilihKelas">Kelas</label>
+                <select id="pemilihKelas">
+                  <option value="">Pilih kelas</option>
+                  <optgroup label="Putra">
+                    <option value="7A">7A</option>
+                    <option value="7B">7B</option>
+                    <option value="7C">7C</option>
+                    <option value="8A">8A</option>
+                    <option value="8B">8B</option>
+                    <option value="9A">9A</option>
+                    <option value="9B">9B</option>
+                    <option value="10A">10A</option>
+                    <option value="11A">11A</option>
+                    <option value="12A">12A</option>
+                  </optgroup>
+                  <optgroup label="Putri">
+                    <option value="7D">7D</option>
+                    <option value="7E">7E</option>
+                    <option value="8C">8C</option>
+                    <option value="8D">8D</option>
+                    <option value="9C">9C</option>
+                    <option value="9D">9D</option>
+                    <option value="10B">10B</option>
+                    <option value="10C">10C</option>
+                    <option value="11B">11B</option>
+                    <option value="12B">12B</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="field" id="field-pemilihUnit" hidden>
+                <label for="pemilihUnit">Unit / Bagian</label>
+                <input id="pemilihUnit" type="text" maxlength="50" placeholder="Contoh: Guru SMP / Tata Usaha">
+              </div>
+
+              <p class="kotak-galat" id="galat-pemilih" role="alert" hidden></p>
+              <button type="submit" class="tombol" id="btn-cek-pemilih">Buka surat suara</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="step-bilik-suara" hidden>
+          <div class="kartu-pemilih">
+            <div>
+              <span class="badge-pemilih" id="info-peran-pemilih">Pemilih Terverifikasi</span>
+              <h2 id="info-nama-pemilih" style="margin-top:.35rem;">Nama Pemilih</h2>
+              <p class="lead gelap" id="info-unit-pemilih" style="margin-top:.2rem; font-size:.98rem;"></p>
+            </div>
+            <button type="button" class="tombol-sekunder" id="btn-keluar-pemilih">Ganti akun</button>
+          </div>
+
+          <p class="bantu" style="margin-bottom:1.25rem;">
+            Baca profil masing-masing pasangan calon, lalu klik <strong>Pilih Paslon</strong>. Pilihan bersifat rahasia dan hanya dapat dikirim satu kali.
+          </p>
+
+          <p class="kotak-galat" id="galat-bilik" role="alert" hidden></p>
+
+          <h3 class="judul-kategori" id="judul-bilik-putra">Pasangan Calon Putra</h3>
+          <div class="grid-paslon" id="bilik-daftar-putra"></div>
+
+          <h3 class="judul-kategori" id="judul-bilik-putri" style="margin-top: 2.75rem;">Pasangan Calon Putri</h3>
+          <div class="grid-paslon" id="bilik-daftar-putri"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUARA BERHASIL -->
+    <section id="view-suara-sukses" class="view" hidden>
+      <div class="isi sempit tengah">
+        <div class="nomor" style="background: var(--biru); color: #fff;" aria-live="polite">
+          <span class="nomor-angka" style="font-size: 3.6rem;">&#10003;</span>
+        </div>
+        <h2>Suara berhasil tercatat</h2>
+        <p class="lead gelap">Terima kasih telah berpartisipasi dalam pemilihan Ketua dan Wakil Ketua OSAFIT. Pilihan Anda tersimpan secara rahasia.</p>
+        <div style="margin-top: 1.75rem;">
+          <button type="button" class="tombol" id="btn-selesai-voting">Selesai &amp; kembali ke awal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HASIL & CHART -->
+    <section id="view-chart" class="view" hidden>
+      <div class="isi">
+        <div class="kartu-form" style="max-width: 900px; margin: 0 auto;">
+
+          <div id="chart-gerbang" style="max-width: 480px; margin: 0 auto;">
+            <h2>Hasil Perolehan Suara</h2>
+            <p class="lead gelap">Halaman ini khusus panitia. Masukkan PIN panitia untuk melihat hasil.</p>
+            <form id="form-pin-panitia" novalidate autocomplete="off">
+              <div class="field">
+                <label for="pinPanitia">PIN panitia</label>
+                <input id="pinPanitia" type="password" inputmode="numeric" maxlength="20" autocomplete="off">
+              </div>
+              <p class="kotak-galat" id="galat-pin" role="alert" hidden></p>
+              <button type="submit" class="tombol" id="btn-pin">Buka hasil</button>
+            </form>
+          </div>
+
+          <div id="chart-isi" hidden>
+            <div class="chart-header">
+              <span class="badge-pemilih" id="chart-tahap">Memuat tahap...</span>
+              <div>
+                <button type="button" class="tombol-sekunder" id="btn-refresh-chart" style="padding:.4rem .9rem; font-size:.88rem;">Perbarui Data</button>
+                <button type="button" class="tombol-sekunder" id="btn-kunci-chart" style="padding:.4rem .9rem; font-size:.88rem;">Kunci</button>
+              </div>
+            </div>
+            <h2>Hasil Perolehan Suara</h2>
+            <p class="lead gelap">Pantauan langsung perolehan suara pasangan calon Putra &amp; Putri OSAFIT.</p>
+
+            <div class="ringkasan-chart">
+              <div class="stat-box">
+                <span class="stat-label">Total Suara Masuk</span>
+                <span class="stat-angka" id="stat-total-suara">0</span>
+              </div>
+              <div class="stat-box kuning">
+                <span class="stat-label">Jumlah Paslon</span>
+                <span class="stat-angka" id="stat-total-paslon">0</span>
+              </div>
+            </div>
+
+            <p class="kotak-galat" id="galat-chart" role="alert" hidden style="margin-top:1rem;"></p>
+
+            <div class="grid-chart-dua">
+              <div class="kolom-chart">
+                <h3 class="judul-kategori">Kategori Putra</h3>
+                <div class="wadah-chart" id="wadah-chart-putra"></div>
+              </div>
+              <div class="kolom-chart">
+                <h3 class="judul-kategori">Kategori Putri</h3>
+                <div class="wadah-chart" id="wadah-chart-putri"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-latar" id="modal-paslon" hidden role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+    <div class="modal-kotak">
+      <div class="modal-atas">
+        <span class="paslon-badge" id="modal-nomor">Putra 01</span>
+        <button type="button" class="modal-tutup" id="btn-tutup-modal" aria-label="Tutup">&times;</button>
+      </div>
+      <h3 id="modal-judul" class="modal-judul">Nama Ketua &amp; Wakil</h3>
+      <div class="modal-isi" id="modal-konten"></div>
+      <div class="modal-bawah">
+        <button type="button" class="tombol-sekunder" id="btn-batal-modal">Tutup</button>
+        <button type="button" class="tombol" id="btn-pilih-dari-modal">Pilih Paslon Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="kaki">&copy; 2027 OSAFIT 12 x Gemini. All right reserved.</footer>
+
+  <script src="api-shim.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
